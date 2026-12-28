@@ -1,4 +1,4 @@
-- title: Cybertris
+- title: 사이버트리스
   slug: cybertris
   url: /cybertris/
   banner: banner_cybertris.png
@@ -22,7 +22,7 @@
   languages: [kor]
   platforms: [web]
 
-- title: TypeHero
+- title: 타입히어로
   slug: typehero
   url: /typehero/
   banner: banner_typehero.png
