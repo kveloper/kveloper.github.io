@@ -1,7 +1,7 @@
 ---
-layout: catalog
-catalog: games
-title: 게임
+layout: default
+title: 홈
 lang: ko
 permalink: /
 ---
+{% include home-content.md %}
