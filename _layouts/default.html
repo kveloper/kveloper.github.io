@@ -1,3 +1,7 @@
+{% assign section = page.catalog | default: page.categories.first %}
+{% if page.collection == 'posts' %}
+  {% assign detail = site.data[section] | where: 'slug', page.slug | first %}
+{% endif %}
 <!doctype html>
 <html lang="{{ page.lang | default: 'ko' }}">
 <head>
@@ -7,7 +11,7 @@
   {% assign logo_version = site.time | date: '%s' %}
   {% assign logo_url = '/assets/logo.png' | relative_url | append: '?v=' | append: logo_version %}
   <link rel="icon" type="image/png" href="{{ logo_url }}">
-  <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+  <title>{{ detail.title | default: page.title | escape }} · {{ site.title | escape }}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
   <link rel="stylesheet" href="{{ '/assets/fonts/pretendard.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.style_version }}">
@@ -23,8 +27,8 @@
       <nav class="tabs" aria-label="주 메뉴">
         {% if page.url == '/' or page.url == '/home/' %}{% assign is_home = true %}{% endif %}
         <a href="{{ '/' | relative_url }}"{% if is_home %} aria-current="page"{% endif %}>홈</a>
-        <a href="{{ '/tools/' | relative_url }}"{% if page.url == '/tools/' %} aria-current="page"{% endif %}>도구</a>
-        <a href="{{ '/games/' | relative_url }}"{% if page.catalog == 'games' %} aria-current="page"{% endif %}>게임</a>
+        <a href="{{ '/tools/' | relative_url }}"{% if section == 'tools' %} aria-current="page"{% endif %}>도구</a>
+        <a href="{{ '/games/' | relative_url }}"{% if section == 'games' %} aria-current="page"{% endif %}>게임</a>
         <a href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a>
       </nav>
       <nav class="social" aria-label="외부 링크">
@@ -34,7 +38,17 @@
     </div>
   </header>
   <main class="container{% if is_home %} home{% elsif page.url == '/cv/' %} cv{% endif %}" id="main" tabindex="-1">
+    {% if detail %}
+    <article class="detail" data-view="list">
+      <header class="entry">
+        {% include entry.html item=detail %}
+      </header>
+      <div class="description">{{ content }}</div>
+    </article>
+    {% else %}
     {{ content }}
+    {% endif %}
+    {% if section %}<script src="{{ '/assets/catalog.js' | relative_url }}?v={{ site.style_version }}" defer></script>{% endif %}
   </main>
 </body>
 </html>

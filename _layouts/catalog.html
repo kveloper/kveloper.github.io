@@ -2,12 +2,6 @@
 layout: default
 ---
 {% assign items = site.data[page.catalog] %}
-{% capture download_label %}
-<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
-  <path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/>
-</svg>
-다운로드
-{% endcapture %}
 <div class="catalog-header">
   <h1>전체 {{ page.title | escape }} <span id="count" aria-live="polite">{{ items | size }}</span></h1>
   <div class="catalog-tools" hidden>
@@ -33,50 +27,9 @@ layout: default
 </div>
 <ul class="catalog" data-view="list">
   {% for item in items %}
-  {% assign link = item.download_url | default: item.url | relative_url | escape %}
-  <li class="entry" data-search="{{ item.url | escape }}">
-    <img class="banner" src="{{ item.banner | prepend: '/assets/' | relative_url }}" alt="" width="256" height="90">
-    <div class="info">
-      <h2><a href="{{ link }}">{{ item.title | escape }}</a></h2>
-      <ul class="tags" aria-label="태그">
-        {% for tag in item.tags %}<li>{{ tag | escape }}</li>{% endfor %}
-      </ul>
-      <div class="support">
-        {% for code in item.languages %}
-        <img class="flag" src="{{ code | prepend: '/assets/' | append: '.png' | relative_url }}" alt="{{ site.data.icons[code] }}" title="{{ site.data.icons[code] }}">
-        {% endfor %}
-        <span class="divider"></span>
-        {% for code in item.platforms %}
-        <img src="{{ code | prepend: '/assets/' | append: '.png' | relative_url }}" alt="{{ site.data.icons[code] }}" title="{{ site.data.icons[code] }}">
-        {% endfor %}
-      </div>
-    </div>
-    <div class="actions">
-      {% if item.downloads %}
-      <details>
-        <summary class="action">{{ download_label }}</summary>
-        <div class="downloads">
-          {% for download in item.downloads %}
-          {% assign code = download[0] %}
-          <a href="{{ download[1] | escape }}" target="_blank" rel="noopener">
-            <img src="{{ code | prepend: '/assets/' | append: '.png' | relative_url }}" alt="" width="16" height="16">
-            {{ site.data.icons[code] }}
-          </a>
-          {% endfor %}
-        </div>
-      </details>
-      {% endif %}
-      {% if item.download_url %}
-      <a class="action primary" href="{{ link }}" aria-label="{{ item.title | escape }} 다운로드">{{ download_label }}</a>
-      {% else %}
-      <a class="action primary play" href="{{ link }}" aria-label="{{ item.title | escape }} 플레이">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1v14l12-7z"/></svg>
-        플레이
-      </a>
-      {% endif %}
-    </div>
+  <li class="entry" data-search="{{ item.slug | escape }}">
+    {% include entry.html item=item listing=true %}
   </li>
   {% endfor %}
 </ul>
 <p class="no-results" role="status" hidden>검색 결과가 없습니다.</p>
-<script src="{{ '/assets/catalog.js' | relative_url }}" defer></script>

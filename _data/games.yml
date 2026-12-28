@@ -1,4 +1,5 @@
 - title: Cybertris
+  slug: cybertris
   url: /cybertris/
   banner: banner_cybertris.png
   tags: [퍼즐, 블록, 아케이드]
@@ -6,6 +7,7 @@
   platforms: [web]
 
 - title: 임진크러시
+  slug: imjin-crush
   url: /imjin-crush/
   banner: banner_imjin_crush.png
   tags: [전략, 역사, 전투]
@@ -13,6 +15,7 @@
   platforms: [web]
 
 - title: 한반도 주사위 땅따먹기
+  slug: korea-dice-conqueror
   url: /korea-dice-conqueror/
   banner: banner_korea_dice_conqueror.png
   tags: [전략, 보드게임, 영토 확장]
@@ -20,6 +23,7 @@
   platforms: [web]
 
 - title: TypeHero
+  slug: typehero
   url: /typehero/
   banner: banner_typehero.png
   tags: [타자 연습, 액션, 판타지]

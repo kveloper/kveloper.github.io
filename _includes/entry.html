@@ -1,0 +1,53 @@
+{% assign item = include.item %}
+{% assign link = item.download_url | default: item.url %}
+{% capture download_label %}
+<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+  <path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/>
+</svg>
+다운로드
+{% endcapture %}
+<img class="banner" src="{{ item.banner | prepend: '/assets/' | relative_url }}" alt="" width="256" height="90">
+<div class="info">
+  {% if include.listing %}
+  {% assign post = site.categories[page.catalog] | where: 'slug', item.slug | first %}
+  <h2><a href="{{ post.url | default: link | relative_url | escape }}">{{ item.title | escape }}</a></h2>
+  {% else %}
+  <h1>{{ item.title | escape }}</h1>
+  {% endif %}
+  <ul class="tags" aria-label="태그">
+    {% for tag in item.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+  </ul>
+  <div class="support">
+    {% for code in item.languages %}
+    <img class="flag" src="{{ code | prepend: '/assets/' | append: '.png' | relative_url }}" alt="{{ site.data.icons[code] }}" title="{{ site.data.icons[code] }}">
+    {% endfor %}
+    <span class="divider"></span>
+    {% for code in item.platforms %}
+    <img src="{{ code | prepend: '/assets/' | append: '.png' | relative_url }}" alt="{{ site.data.icons[code] }}" title="{{ site.data.icons[code] }}">
+    {% endfor %}
+  </div>
+</div>
+<div class="actions">
+  {% if item.downloads %}
+  <details>
+    <summary class="action">{{ download_label }}</summary>
+    <div class="downloads">
+      {% for download in item.downloads %}
+      {% assign code = download[0] %}
+      <a href="{{ download[1] | escape }}" target="_blank" rel="noopener">
+        <img src="{{ code | prepend: '/assets/' | append: '.png' | relative_url }}" alt="" width="16" height="16">
+        {{ site.data.icons[code] }}
+      </a>
+      {% endfor %}
+    </div>
+  </details>
+  {% endif %}
+  {% if item.download_url %}
+  <a class="action primary" href="{{ link | relative_url | escape }}" aria-label="{{ item.title | escape }} 다운로드">{{ download_label }}</a>
+  {% else %}
+  <a class="action primary play" href="{{ link | relative_url | escape }}" aria-label="{{ item.title | escape }} 플레이">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1v14l12-7z"/></svg>
+    플레이
+  </a>
+  {% endif %}
+</div>

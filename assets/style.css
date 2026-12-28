@@ -94,21 +94,20 @@ main { padding-block: 52px 90px; }
   padding: 11px clamp(16px, 3vw, 28px);
   border-radius: 4px;
   color: #fff;
-  background: #284a68;
+  background: linear-gradient(110deg, #139ede, #276bea);
   box-shadow: inset 0 0 0 1px #b1deff45;
   font-size: 16px;
   text-decoration: none;
 }
-.home-links a:last-child { background: linear-gradient(110deg, #139ede, #276bea); }
 .home-links a:hover { filter: brightness(1.18); }
-.cv {
+.cv, .description {
   text-align: left;
   line-height: 1.75;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 .cv h1 { font-size: clamp(28px, 4vw, 36px); }
-.cv h2 {
+.cv h2, .description h2 {
   margin: 32px 0 16px;
   padding-bottom: 8px;
   color: var(--accent);
@@ -121,9 +120,20 @@ main { padding-block: 52px 90px; }
 }
 .cv dt { color: #b7cde2; }
 .cv dd { margin: 0; }
-.cv a { color: var(--accent); text-decoration: underline; }
-.cv ul { list-style: disc; padding-left: 1.5em; }
-.cv img { max-width: 100%; height: auto; }
+.cv a, .description a { color: var(--accent); text-decoration: underline; }
+.cv ul, .description ul { list-style: disc; padding-left: 1.5em; }
+.cv img, .description img { max-width: 100%; height: auto; }
+.description { color: #d4e4f3; font-size: 17px; }
+.description strong { color: white; }
+.description li + li { margin-top: 8px; }
+.description code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #081a2e;
+  color: #c6e9ff;
+}
+.description pre { overflow: auto; }
+.detail .downloads { bottom: auto; top: calc(100% + 6px); }
 .catalog-header, .catalog-tools, .views, .search {
   display: flex;
   align-items: center;
@@ -160,7 +170,7 @@ h1 { font-size: 26px; letter-spacing: -.03em; }
   border-radius: 4px;
   box-shadow: inset 0 1px #ffffff0c, 0 3px 8px #040d1d26;
 }
-.entry:hover, .entry:focus-within {
+.catalog .entry:hover, .catalog .entry:focus-within {
   background: linear-gradient(105deg, #446e96, #305172);
 }
 .banner {
@@ -177,7 +187,7 @@ h1 { font-size: 26px; letter-spacing: -.03em; }
   flex-direction: column;
   gap: 6px;
 }
-h2 { font-size: 20px; letter-spacing: -.015em; word-break: keep-all; }
+h2, .entry h1 { font-size: 20px; letter-spacing: -.015em; word-break: keep-all; }
 .entry h2 a::after { content: ""; position: absolute; inset: 0; }
 .tags, .support, .actions, .action, .downloads a {
   display: flex;
@@ -260,7 +270,7 @@ details { position: relative; }
   .header-content { height: 72px; }
   main { padding-top: 36px; }
   .info { padding: 10px 14px; gap: 5px; }
-  h2 { font-size: 18px; }
+  h2, .entry h1 { font-size: 18px; }
   .support { padding-top: 5px; }
   .actions { padding-right: 14px; gap: 7px; }
   .action { min-width: 96px; padding-inline: 10px; font-size: 14px; }
@@ -303,7 +313,8 @@ details { position: relative; }
   }
   [data-view="list"] .banner { width: 100%; align-self: center; border-radius: 2px; }
   [data-view="list"] .info { padding: 0; }
-  h2 { font-size: 17px; }
+  h2, .entry h1 { font-size: 17px; }
+  .description { font-size: 16px; }
   .tags { gap: 3px; }
   .tags li { font-size: 12px; padding: 2px 4px; }
   [data-view="list"] .support { position: absolute; bottom: 21px; left: 13px; padding: 0; }
