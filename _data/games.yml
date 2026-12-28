@@ -2,7 +2,7 @@
   slug: cybertris
   url: /cybertris/
   banner: banner_cybertris.png
-  tags: [퍼즐, 블록, 아케이드]
+  tags: [퍼즐, 아케이드]
   languages: [eng]
   platforms: [web]
 
@@ -10,7 +10,7 @@
   slug: imjin-crush
   url: /imjin-crush/
   banner: banner_imjin_crush.png
-  tags: [전략, 역사, 전투]
+  tags: [역사과, 전략, 퍼즐]
   languages: [kor]
   platforms: [web]
 
@@ -18,7 +18,7 @@
   slug: korea-dice-conqueror
   url: /korea-dice-conqueror/
   banner: banner_korea_dice_conqueror.png
-  tags: [전략, 보드게임, 영토 확장]
+  tags: [지리과, 전략, 전쟁, 보드게임]
   languages: [kor]
   platforms: [web]
 
