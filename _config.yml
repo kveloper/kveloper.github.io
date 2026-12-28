@@ -2,16 +2,8 @@ title: KVELOPER
 description: KVELOPER의 도구와 웹 게임
 url: https://kveloper.github.io
 baseurl: ""
-style_version: portal-4
+style_version: portal-5
 markdown: kramdown
-permalink: /:title/
-defaults:
-  - scope:
-      path: ""
-      type: posts
-    values:
-      layout: default
-      lang: ko
 exclude:
   - README.md
   - Gemfile
