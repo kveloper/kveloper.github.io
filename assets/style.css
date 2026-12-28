@@ -52,7 +52,6 @@ img, svg { display: block; }
   font-weight: 800;
   letter-spacing: .02em;
 }
-.brand svg { color: #54d5ff; }
 .tabs {
   margin-left: clamp(48px, 7vw, 98px);
   gap: 40px;
@@ -218,7 +217,7 @@ details { position: relative; }
 }
 @media (max-width: 760px) {
   .brand { font-size: 20px; gap: 6px; }
-  .brand svg { width: 34px; }
+  .brand img { width: 32px; height: 32px; }
   .tabs { margin-left: 30px; gap: 24px; font-size: 16px; }
   .social { gap: 6px; }
   .catalog-header { margin-bottom: 15px; }
