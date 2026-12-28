@@ -1,24 +1,29 @@
 # KVELOPER
 
-[kveloper.github.io](http://kveloper.github.io)
+[kveloper.github.io](https://kveloper.github.io/)는 Jekyll과 GitHub Pages로 운영하는 웹 게임 포털입니다. 첫 화면과 `/games/`에서 같은 게임 목록을 보여 줍니다. 홈과 도구 탭의 본문은 각각 `home.md`, `tools.md`에서 편집합니다.
 
-`main.md`를 기본 홈(`/`)에 표시하는 GitHub Pages 사이트입니다.
+## 게임 추가와 수정
 
-`main.md` 상단의 `---` 설정은 유지하고 아래 Markdown 본문을 수정한 뒤 배포 브랜치에 커밋·푸시하면 Jekyll이 자동으로 빌드합니다. 수동 컴파일은 필요하지 않습니다.
-
-사이트 이름은 `_config.yml`의 `title`에서 변경합니다. 파비콘은 `favicon.ico`를 사용합니다.
-
-## 문서 탭
-
-`_posts/YYYY-MM-DD-이름.md` 파일 하나가 타이틀 아래의 이동 버튼 하나에 대응합니다. `title`은 버튼 이름이며 `order` 숫자로 순서를 정합니다. 메인 버튼은 항상 첫 번째입니다. 예시 문서 3개는 자유롭게 수정하거나 삭제하세요.
+1. 가로형 배너를 `assets/`에 넣습니다. 기존 파일의 크기는 256 × 90px이고 파일명은 `banner_`로 시작합니다.
+2. [게임 목록](_data/games.yml)에 아래 형식으로 항목을 추가합니다. 위에서 아래로 적은 순서대로 표시됩니다.
+3. 변경한 파일을 `main` 브랜치에 커밋하고 푸시하면 GitHub Pages가 사이트를 다시 빌드합니다.
 
 ```yaml
----
-title: 새 문서
-order: 4
----
+- title: 새 게임
+  url: /new-game/
+  banner: banner_new_game.png
+  tags: [전략, 퍼즐]
+  languages: [kor, eng]
+  platforms: [web, win, mac]
+  downloads:
+    win: https://example.com/new-game-windows.zip
+    mac: https://example.com/new-game-mac.zip
 ```
 
-파일명에는 오늘 또는 이전 날짜를 사용하세요. 미래 날짜 문서는 아직 표시되지 않습니다. 문서 상단에는 제목이 자동 표시되므로 본문에서 같은 H1을 반복할 필요는 없습니다.
+- `url`에 플레이할 웹 주소를 적습니다. 같은 도메인의 게임은 `/저장소명/`으로 지정할 수 있습니다. 해당 저장소의 GitHub Pages 배포가 필요합니다.
+- `languages`에는 한국어 `kor`, 영어 `eng`, 일본어 `jpn`을 사용할 수 있습니다.
+- `platforms`에는 웹 `web`, Windows `win`, macOS `mac`, Linux `linux`를 사용할 수 있습니다.
+- 웹 전용 게임은 `platforms: [web]`만 지정하고 `downloads`와 그 아래 주소를 생략합니다. 다운로드 링크가 있으면 플레이 버튼 옆에 운영체제 선택 메뉴가 표시됩니다.
+- 새 아이콘은 `assets/코드.png`에 저장하고 [_data/icons.yml](_data/icons.yml)에 코드와 표시 이름을 추가합니다.
 
-폰트는 Pretendard Medium(500)과 ExtraBold(800) WOFF2를 사용하며, 라이선스는 `assets/fonts/Pretendard-LICENSE.txt`에 포함되어 있습니다.
+게임 목록의 공통 레이아웃은 `_layouts/games.html`입니다. 글꼴은 Pretendard Medium과 ExtraBold를 사용하며 [라이선스](assets/fonts/Pretendard-LICENSE.txt)를 포함합니다.

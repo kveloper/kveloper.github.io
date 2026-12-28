@@ -1,0 +1,75 @@
+---
+layout: default
+---
+<div class="catalog-header">
+  <h1>전체 게임 <span id="count" aria-live="polite">{{ site.data.games | size }}</span></h1>
+  <div class="catalog-tools" hidden>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+      </svg>
+      <input id="search" type="search" aria-label="게임 검색" placeholder="게임 검색" autocomplete="off">
+    </label>
+    <div class="views" role="group" aria-label="보기 방식">
+      <button type="button" aria-label="목록 보기" title="목록 보기" aria-pressed="true" data-view="list">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M1 2h3v3H1zM7 2h12v3H7zM1 8.5h3v3H1zM7 8.5h12v3H7zM1 15h3v3H1zM7 15h12v3H7z"/>
+        </svg>
+      </button>
+      <button type="button" aria-label="격자 보기" title="격자 보기" aria-pressed="false" data-view="grid">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M1 1h7.5v7.5H1zM11.5 1H19v7.5h-7.5zM1 11.5h7.5V19H1zM11.5 11.5H19V19h-7.5z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+<ul class="games" data-view="list">
+  {% for game in site.data.games %}
+  <li class="game" data-search="{{ game.url | escape }}">
+    <img class="banner" src="{{ game.banner | prepend: '/assets/' | relative_url }}" alt="" width="256" height="90">
+    <div class="info">
+      <h2><a href="{{ game.url | relative_url }}">{{ game.title | escape }}</a></h2>
+      <ul class="tags" aria-label="태그">
+        {% for tag in game.tags %}<li>{{ tag | escape }}</li>{% endfor %}
+      </ul>
+      <div class="support">
+        {% for code in game.languages %}
+        <img class="flag" src="{{ code | prepend: '/assets/' | append: '.png' | relative_url }}" alt="{{ site.data.icons[code] }}" title="{{ site.data.icons[code] }}">
+        {% endfor %}
+        <span class="divider"></span>
+        {% for code in game.platforms %}
+        <img src="{{ code | prepend: '/assets/' | append: '.png' | relative_url }}" alt="{{ site.data.icons[code] }}" title="{{ site.data.icons[code] }}">
+        {% endfor %}
+      </div>
+    </div>
+    <div class="actions">
+      {% if game.downloads %}
+      <details>
+        <summary class="action">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/>
+          </svg>
+          다운로드
+        </summary>
+        <div class="downloads">
+          {% for download in game.downloads %}
+          {% assign code = download[0] %}
+          <a href="{{ download[1] | escape }}" target="_blank" rel="noopener">
+            <img src="{{ code | prepend: '/assets/' | append: '.png' | relative_url }}" alt="" width="16" height="16">
+            {{ site.data.icons[code] }}
+          </a>
+          {% endfor %}
+        </div>
+      </details>
+      {% endif %}
+      <a class="action play" href="{{ game.url | relative_url }}" aria-label="{{ game.title | escape }} 플레이">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1v14l12-7z"/></svg>
+        플레이
+      </a>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+<p class="no-results" role="status" hidden>검색 결과가 없습니다.</p>
+<script src="{{ '/assets/games.js' | relative_url }}" defer></script>

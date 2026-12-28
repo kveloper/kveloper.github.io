@@ -1,0 +1,30 @@
+- title: Cybertris
+  url: /cybertris/
+  banner: banner_cybertris.png
+  tags: [퍼즐, 블록, 아케이드]
+  languages: [eng]
+  platforms: [web]
+
+- title: 임진크러시
+  url: /imjin-crush/
+  banner: banner_imjin_crush.png
+  tags: [전략, 역사, 전투]
+  languages: [kor]
+  platforms: [web]
+
+- title: 한반도 주사위 땅따먹기
+  url: /korea-dice-conqueror/
+  banner: banner_korea_dice_conqueror.png
+  tags: [전략, 보드게임, 영토 확장]
+  languages: [kor]
+  platforms: [web]
+
+- title: TypeHero
+  url: /typehero/
+  banner: banner_typehero.png
+  tags: [타자 연습, 액션, 판타지]
+  languages: [kor]
+  platforms: [web, win, mac]
+  downloads:
+    win: https://drive.google.com/file/d/1XUrRRDOpLoiYSdAM2pJdr8xojBn-EWhk/view?usp=sharing
+    mac: https://drive.google.com/file/d/1EEjVqj4Vuz8Y5RSya0uNjKm7hbOG3vH2/view?usp=sharing

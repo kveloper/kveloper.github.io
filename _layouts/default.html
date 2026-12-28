@@ -3,38 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" type="image/x-icon">
-  <title>{{ site.title | escape }}</title>
+  <meta name="theme-color" content="#0d1828">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+  <title>{{ page.title | escape }} · {{ site.title | escape }}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
   <link rel="stylesheet" href="{{ '/assets/fonts/pretendard.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.style_version }}">
 </head>
 <body>
-  <a class="skip-link" href="#main">{{ page.skip_label | default: '본문으로 이동' }}</a>
+  <a class="skip-link" href="#main">본문으로 이동</a>
   <header class="site-header">
-  <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-  <nav class="document-tabs" aria-label="문서 이동">
-    <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>메인</a>
-    {% assign documents = site.posts | sort: 'order' %}
-    {% for document in documents %}
-    <a href="{{ document.url | relative_url }}"{% if page.url == document.url %} aria-current="page"{% endif %}>{{ document.title | escape }}</a>
-    {% endfor %}
-  </nav>
+    <div class="container header-content">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <svg viewBox="0 0 44 38" width="44" height="38" fill="currentColor" aria-hidden="true">
+          <path d="M7 3h9l-6 32H1zM30 3h12L23 19l-11 9 2-12z"/>
+          <path fill="#368bff" d="m24 20 14 15H25l-8-9z"/>
+        </svg>
+        {{ site.title | escape }}
+      </a>
+      <nav class="tabs" aria-label="주 메뉴">
+        <a href="{{ '/home/' | relative_url }}"{% if page.url == '/home/' %} aria-current="page"{% endif %}>홈</a>
+        <a href="{{ '/tools/' | relative_url }}"{% if page.url == '/tools/' %} aria-current="page"{% endif %}>도구</a>
+        <a href="{{ '/games/' | relative_url }}"{% if page.layout == 'games' %} aria-current="page"{% endif %}>게임</a>
+      </nav>
+      <nav class="social" aria-label="외부 링크">
+        <a href="https://github.com/kveloper" title="GitHub"><img src="{{ '/assets/github.png' | relative_url }}" alt="GitHub" width="23" height="23"></a>
+        <a href="https://blog.naver.com/geojeong02" title="네이버 블로그"><img src="{{ '/assets/naverblog.png' | relative_url }}" alt="네이버 블로그" width="23" height="23"></a>
+      </nav>
+    </div>
   </header>
-  <main id="main" tabindex="-1">{% if page.collection == 'posts' %}<h1>{{ page.title | escape }}</h1>{% endif %}{{ content }}</main>
-  <footer class="site-footer">
-    <nav class="social-links" aria-label="외부 바로가기">
-      <a class="social-link" href="https://github.com/kveloper">
-        <img src="{{ '/assets/github.png' | relative_url }}" alt="" width="32" height="32">
-        <span>GitHub</span>
-        <span class="social-link-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="social-link" href="https://blog.naver.com/geojeong02">
-        <img src="{{ '/assets/naverblog.png' | relative_url }}" alt="" width="32" height="32">
-        <span>네이버 블로그</span>
-        <span class="social-link-arrow" aria-hidden="true">↗</span>
-      </a>
-    </nav>
-  </footer>
+  <main class="container" id="main" tabindex="-1">
+    {% if page.collection == 'posts' and page.layout != 'games' %}<h1>{{ page.title | escape }}</h1>{% endif %}
+    {{ content }}
+  </main>
 </body>
 </html>
