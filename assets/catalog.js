@@ -1,5 +1,5 @@
-const catalog = document.querySelector('.games');
-const games = [...catalog.querySelectorAll('.game')];
+const catalog = document.querySelector('.catalog');
+const entries = catalog.querySelectorAll('.entry');
 const search = document.querySelector('#search');
 const views = document.querySelectorAll('.views button');
 
@@ -7,20 +7,20 @@ function normalize(text) {
   return text.toLowerCase().replace(/[\s_-]/g, '');
 }
 
-function filterGames() {
+function filterEntries() {
   const query = normalize(search.value);
   let visible = 0;
-  for (const game of games) {
-    const info = game.querySelector('.info').textContent;
-    game.hidden = !normalize(info + game.dataset.search).includes(query);
-    if (!game.hidden) visible++;
+  for (const entry of entries) {
+    const info = entry.querySelector('.info').textContent;
+    entry.hidden = !normalize(info + entry.dataset.search).includes(query);
+    if (!entry.hidden) visible++;
   }
   document.querySelector('#count').textContent = visible;
   document.querySelector('.no-results').hidden = visible > 0;
 }
 
-search.addEventListener('input', filterGames);
-window.addEventListener('pageshow', filterGames);
+search.addEventListener('input', filterEntries);
+window.addEventListener('pageshow', filterEntries);
 for (const button of views) {
   button.addEventListener('click', () => {
     catalog.dataset.view = button.dataset.view;

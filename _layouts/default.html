@@ -21,7 +21,7 @@
       <nav class="tabs" aria-label="주 메뉴">
         <a href="{{ '/home/' | relative_url }}"{% if page.url == '/home/' %} aria-current="page"{% endif %}>홈</a>
         <a href="{{ '/tools/' | relative_url }}"{% if page.url == '/tools/' %} aria-current="page"{% endif %}>도구</a>
-        <a href="{{ '/games/' | relative_url }}"{% if page.layout == 'games' %} aria-current="page"{% endif %}>게임</a>
+        <a href="{{ '/games/' | relative_url }}"{% if page.catalog == 'games' %} aria-current="page"{% endif %}>게임</a>
       </nav>
       <nav class="social" aria-label="외부 링크">
         <a href="https://github.com/kveloper" title="GitHub"><img src="{{ '/assets/github.png' | relative_url }}" alt="GitHub" width="23" height="23"></a>
@@ -30,7 +30,7 @@
     </div>
   </header>
   <main class="container" id="main" tabindex="-1">
-    {% if page.collection == 'posts' and page.layout != 'games' %}<h1>{{ page.title | escape }}</h1>{% endif %}
+    {% if page.collection == 'posts' and page.layout != 'catalog' %}<h1>{{ page.title | escape }}</h1>{% endif %}
     {{ content }}
   </main>
 </body>
