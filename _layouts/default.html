@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#0d1828">
   {% assign logo_version = site.time | date: '%s' %}
   {% assign logo_url = '/assets/logo.png' | relative_url | append: '?v=' | append: logo_version %}
-  <link rel="icon" type="image/png" href="{{ logo_url }}">
+  <link rel="icon" type="image/x-icon" href="{{ '/favicon.ico' | relative_url }}?v={{ logo_version }}">
   <title>{{ detail.title | default: page.title | escape }} · {{ site.title | escape }}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
   <link rel="stylesheet" href="{{ '/assets/fonts/pretendard.css' | relative_url }}">
