@@ -4,7 +4,8 @@
   banner: banner_cybertris.png
   tags: [퍼즐, 아케이드]
   languages: [eng]
-  platforms: [web, mobile]
+  platforms: [web]
+  mobile: true
 
 - title: 임진크러시
   slug: imjin-crush
@@ -12,7 +13,8 @@
   banner: banner_imjin_crush.png
   tags: [역사과, 전략, 퍼즐]
   languages: [kor]
-  platforms: [web, mobile]
+  platforms: [web]
+  mobile: true
 
 - title: 한반도 주사위 땅따먹기
   slug: korea-dice-conqueror
@@ -20,7 +22,8 @@
   banner: banner_korea_dice_conqueror.png
   tags: [지리과, 전략, 전쟁, 보드게임]
   languages: [kor]
-  platforms: [web, mobile]
+  platforms: [web]
+  mobile: true
 
 - title: 타입히어로
   slug: typehero

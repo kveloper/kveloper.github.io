@@ -232,6 +232,14 @@ h2, .entry h1 { font-size: 20px; letter-spacing: -.015em; word-break: keep-all; 
   font-weight: 800;
 }
 .play svg { width: 14px; height: 14px; }
+.mobile-note {
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  color: #bdd9f0;
+  font-size: 12px;
+  pointer-events: none;
+}
 .action:hover, details[open] summary { filter: brightness(1.18); }
 summary::-webkit-details-marker { display: none; }
 details { position: relative; }
@@ -259,6 +267,7 @@ details { position: relative; }
 [data-view="grid"] .banner { width: 100%; border-radius: 4px 4px 0 0; }
 [data-view="grid"] .info { flex: 1; padding: 16px; }
 [data-view="grid"] .actions { margin: 0; padding: 0 16px 16px; gap: 8px; }
+[data-view="grid"]:has(.mobile-note) .actions { padding-bottom: 32px; }
 [data-view="grid"] .action { min-width: 0; padding-inline: 10px; font-size: 14px; }
 [data-view="grid"] .primary { flex: 1; }
 [data-view="grid"] .downloads { left: 0; right: auto; }
@@ -318,6 +327,8 @@ details { position: relative; }
   .tags { gap: 3px; }
   .tags li { font-size: 12px; padding: 2px 4px; }
   [data-view="list"] .support { position: absolute; bottom: 21px; left: 13px; padding: 0; }
+  [data-view="list"] .entry:has(.mobile-note) { padding-bottom: 30px; }
+  [data-view="list"] .entry:has(.mobile-note) .support { bottom: 39px; }
   [data-view="list"] .actions { grid-column: 1 / -1; flex-direction: row; padding: 0; }
   [data-view="list"] .action { width: auto; min-width: 80px; padding: 0 10px; gap: 5px; }
   .support { gap: 7px; }
