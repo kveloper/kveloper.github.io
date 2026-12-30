@@ -3,7 +3,7 @@
   repository: cybertris
   thumbnail: banner_cybertris.png
   tags: [퍼즐, 아케이드]
-  languages: [eng]
+  languages: [kor, eng]
   platforms: [web]
   mobile: true
   description: |
