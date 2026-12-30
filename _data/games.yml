@@ -31,7 +31,4 @@
   banner: banner_typehero.png
   tags: [타자 연습, 액션, 판타지]
   languages: [kor, eng]
-  platforms: [web, win, mac]
-  downloads:
-    win: https://drive.google.com/file/d/1XUrRRDOpLoiYSdAM2pJdr8xojBn-EWhk/view?usp=sharing
-    mac: https://drive.google.com/file/d/1EEjVqj4Vuz8Y5RSya0uNjKm7hbOG3vH2/view?usp=sharing
+  platforms: [web, win]
