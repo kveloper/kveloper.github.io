@@ -1,27 +1,44 @@
 {% assign item = include.item %}
-{% assign link = item.download_url | default: item.url %}
+{% if item.repository %}
+  {% assign pages_root = site.game_origin | append: '/' %}
+  {% assign link = pages_root | append: item.repository | append: '/' %}
+  {% if item.playUrl %}
+    {% assign first_char = item.playUrl | slice: 0 %}
+    {% assign prefix = item.playUrl | slice: 0, pages_root.size %}
+    {% if first_char == '/' %}
+      {% assign link = site.game_origin | append: item.playUrl %}
+    {% elsif prefix == pages_root %}
+      {% assign link = item.playUrl %}
+    {% endif %}
+  {% endif %}
+{% else %}
+  {% assign link = item.download_url | default: item.url | relative_url %}
+{% endif %}
 {% capture download_label %}
 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
   <path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/>
 </svg>
 다운로드
 {% endcapture %}
-<img class="banner" src="{{ item.banner | prepend: '/assets/' | relative_url }}" alt="" width="256" height="90">
+{% assign thumbnail = item.thumbnail | default: item.banner %}
+{% if thumbnail %}
+<img class="banner" src="{{ thumbnail | prepend: '/assets/' | relative_url | escape }}" alt="" width="256" height="90">
+{% endif %}
 <div class="info">
   {% if include.listing %}
-  {% assign post = site.categories[page.catalog] | where: 'slug', item.slug | first %}
-  <h2><a href="{{ post.url | default: link | relative_url | escape }}">{{ item.title | escape }}</a></h2>
+  <h2><a href="{{ include.detail_url | default: link | escape }}">{{ item.title | escape }}</a></h2>
   {% else %}
   <h1>{{ item.title | escape }}</h1>
   {% endif %}
   <ul class="tags" aria-label="태그">
+    {% if item.category %}<li>{{ item.category | escape }}</li>{% endif %}
     {% for tag in item.tags %}<li>{{ tag | escape }}</li>{% endfor %}
   </ul>
   <div class="support">
     {% for code in item.languages %}
     <img class="flag" src="{{ code | prepend: '/assets/' | append: '.png' | relative_url }}" alt="{{ site.data.icons[code] }}" title="{{ site.data.icons[code] }}">
     {% endfor %}
-    <span class="divider"></span>
+    {% if item.languages and item.platforms %}<span class="divider"></span>{% endif %}
     {% for code in item.platforms %}
     <img src="{{ code | prepend: '/assets/' | append: '.png' | relative_url }}" alt="{{ site.data.icons[code] }}" title="{{ site.data.icons[code] }}">
     {% endfor %}
@@ -43,9 +60,9 @@
   </details>
   {% endif %}
   {% if item.download_url %}
-  <a class="action primary" href="{{ link | relative_url | escape }}" aria-label="{{ item.title | escape }} 다운로드">{{ download_label }}</a>
+  <a class="action primary" href="{{ link | escape }}" aria-label="{{ item.title | escape }} 다운로드">{{ download_label }}</a>
   {% else %}
-  <a class="action primary play" href="{{ link | relative_url | escape }}" aria-label="{{ item.title | escape }} 플레이">
+  <a class="action primary play" href="{{ link | escape }}" aria-label="{{ item.title | escape }} 플레이">
     <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1v14l12-7z"/></svg>
     플레이
   </a>

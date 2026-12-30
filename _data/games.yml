@@ -1,34 +1,83 @@
 - title: 사이버트리스
-  slug: cybertris
-  url: /cybertris/
-  banner: banner_cybertris.png
+  id: cybertris
+  repository: cybertris
+  thumbnail: banner_cybertris.png
   tags: [퍼즐, 아케이드]
   languages: [eng]
   platforms: [web]
   mobile: true
+  description: |
+    ## 게임 소개
+
+    네온빛 도시를 배경으로 떨어지는 블록을 쌓는 퍼즐 게임입니다. 가로 한 줄을 빈틈없이 채우면 그 줄이 사라집니다. 긴 블록이 들어갈 자리를 한 칸 남겨 두고 여러 줄을 한꺼번에 지워 보세요.
+
+    ## 기본 조작
+
+    - `←` `→`로 블록을 옮기고 `↓`로 빠르게 내립니다.
+    - `↑`는 시계 방향으로, `Z`는 반시계 방향으로 회전합니다.
+    - `Space`를 누르면 블록이 바닥까지 곧바로 떨어집니다.
+    - `C`로 블록을 보관하거나 보관해 둔 블록과 바꿉니다.
+    - `Esc`로 게임을 일시 정지합니다.
+
+    시작 화면의 **Settings → Controls**에서 조작 키를 변경할 수 있습니다.
 
 - title: 임진크러시
-  slug: imjin-crush
-  url: /imjin-crush/
-  banner: banner_imjin_crush.png
+  id: imjin-crush
+  repository: imjin-crush
+  thumbnail: banner_imjin_crush.png
   tags: [역사과, 전략, 퍼즐]
   languages: [kor]
   platforms: [web]
   mobile: true
+  description: |
+    ## 게임 소개
+
+    이순신과 함께 해전에 나서는 퍼즐 게임입니다. 이웃한 보석의 자리를 바꿔 같은 색 보석을 가로나 세로로 세 개 이상 이으세요. 이순신의 체력이 다하기 전에 상대 장수의 체력을 0으로 만들면 승리합니다.
+
+    ## 전투 방법
+
+    1. 보석을 상하좌우로 한 칸 끌거나, 서로 이웃한 두 칸을 차례로 누르세요.
+    2. 보석을 맞추면 한 턴이 지납니다. 조합이 만들어지지 않으면 보석이 원래 자리로 돌아가고 턴은 그대로입니다.
+    3. 적의 남은 턴을 확인하세요. 남은 턴이 0이면 연쇄가 끝난 뒤 적이 공격합니다.
+
+    다음 수가 보이지 않으면 **6초**만 기다려 보세요. 교환할 수 있는 두 칸이 빛납니다.
 
 - title: 한반도 주사위 땅따먹기
-  slug: korea-dice-conqueror
-  url: /korea-dice-conqueror/
-  banner: banner_korea_dice_conqueror.png
+  id: korea-dice-conqueror
+  repository: korea-dice-conqueror
+  thumbnail: banner_korea_dice_conqueror.png
   tags: [지리과, 전략, 전쟁, 보드게임]
   languages: [kor]
   platforms: [web]
   mobile: true
+  description: |
+    ## 게임 소개
+
+    한반도 지도에서 시작할 시군을 정하고 주사위 전투로 영토를 넓히는 전략 게임입니다. **164개 시군**을 먼저 차지하면 승리합니다. 깃발이 꽂힌 시작 거점을 잃으면 남은 영토가 모두 중립으로 바뀌고 탈락합니다.
+
+    ## 한 턴의 진행
+
+    1.  **증원** — 보유한 시군 수에 따라 받은 병력을 내 영토에 배치합니다. 한 지방을 전부 차지하면 증원 보너스를 받습니다.
+
+    2.  **공격** — 이웃한 적이나 중립 지역을 한 턴에 최대 세 번 공격할 수 있습니다. 병력이 없는 중립지를 점령해도 한 번으로 셉니다.
+
+    3.  **이동** — 서로 맞닿은 내 지역 사이에서 병력을 한 번 옮기거나 곧바로 턴을 마칩니다.
 
 - title: 타입히어로
-  slug: typehero
-  url: /typehero/
-  banner: banner_typehero.png
+  id: typehero
+  repository: typehero
+  thumbnail: banner_typehero.png
   tags: [타자 연습, 액션, 판타지]
   languages: [kor, eng]
   platforms: [web]
+  description: |
+    ## 게임 소개
+
+    화면에 나타나는 한글 단어를 입력해 보스와 싸우는 타자 연습 게임입니다. 단어를 입력한 뒤 `Enter`나 `Space`를 누르세요. 연속으로 맞힌 횟수에 단어의 글자 수를 곱한 만큼 점수를 얻습니다.
+
+    ## 단어의 색을 살펴보세요
+
+    - **빨간 단어**는 10초마다 나타납니다. 정확하게 입력하면 보스를 공격합니다.
+    - **초록 단어**를 맞히면 체력을 1 회복합니다.
+
+    단어를 놓치면 체력이 1 줄어듭니다. 내 체력이 다하기 전에 보스의 체력을 모두 깎으면 승리합니다.

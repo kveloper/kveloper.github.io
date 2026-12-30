@@ -1,5 +1,7 @@
 {% assign section = page.catalog | default: page.categories.first %}
-{% if page.collection == 'posts' %}
+{% if page.collection == 'posts' and section == 'games' %}
+  {% assign detail = site.data.games | where: 'id', page.slug | where_exp: 'game', 'game.enabled != false' | first %}
+{% elsif page.collection == 'posts' %}
   {% assign detail = site.data[section] | where: 'slug', page.slug | first %}
 {% endif %}
 <!doctype html>
@@ -39,14 +41,21 @@
   </header>
   <main class="container{% if is_home %} home{% elsif page.url == '/cv/' %} cv{% endif %}" id="main" tabindex="-1">
     {% if detail %}
-    <article class="detail" data-view="list">
-      <header class="entry">
-        {% include entry.html item=detail %}
-      </header>
-      <div class="description">{{ content }}</div>
-    </article>
+    {% include detail.html item=detail %}
+    {% elsif section == 'games' and page.collection == 'posts' %}
+    <p>현재 제공하지 않는 게임입니다. <a class="return-link" href="{{ '/games/' | relative_url }}">게임 목록으로 돌아가기</a></p>
     {% else %}
     {{ content }}
+    {% endif %}
+    {% if section == 'games' %}
+    <dialog id="play-error" aria-labelledby="play-error-title">
+      <h2 id="play-error-title">게임 페이지에 연결할 수 없습니다.</h2>
+      <p>인터넷 연결을 확인한 뒤 다시 시도하거나 게임을 직접 열어 보세요.</p>
+      <form method="dialog">
+        <button class="action">닫기</button>
+        <a class="action primary">직접 실행</a>
+      </form>
+    </dialog>
     {% endif %}
     {% if section %}<script src="{{ '/assets/catalog.js' | relative_url }}?v={{ site.style_version }}" defer></script>{% endif %}
   </main>

@@ -1,7 +1,17 @@
 ---
 layout: default
 ---
-{% assign items = site.data[page.catalog] %}
+{% assign items = site.data[page.catalog] | where_exp: 'item', 'item.enabled != false' %}
+{% assign posts = site.categories[page.catalog] %}
+{% comment %}Existing posts keep their permalinks. Other games use a fragment on this page.{% endcomment %}
+{% if page.catalog == 'games' %}
+  {% assign post_ids = posts | map: 'slug' %}
+  {% for game in items %}
+    {% unless post_ids contains game.id %}
+      {% include detail.html item=game inline=true %}
+    {% endunless %}
+  {% endfor %}
+{% endif %}
 <div class="catalog-header">
   <h1>전체 {{ page.title | escape }} <span id="count" aria-live="polite">{{ items | size }}</span></h1>
   <div class="catalog-tools" hidden>
@@ -27,8 +37,17 @@ layout: default
 </div>
 <ul class="catalog" data-view="list">
   {% for item in items %}
-  <li class="entry" data-search="{{ item.slug | escape }}">
-    {% include entry.html item=item listing=true %}
+  {% assign key = item.id | default: item.slug %}
+  {% assign post = posts | where: 'slug', key | first %}
+  {% if post %}
+    {% assign detail_url = post.url | relative_url %}
+  {% elsif page.catalog == 'games' %}
+    {% assign detail_url = key | prepend: '#game-' %}
+  {% else %}
+    {% assign detail_url = nil %}
+  {% endif %}
+  <li class="entry" data-search="{{ key | escape }}{% if item.repository and item.repository != key %} {{ item.repository | escape }}{% endif %}">
+    {% include entry.html item=item listing=true detail_url=detail_url %}
   </li>
   {% endfor %}
 </ul>

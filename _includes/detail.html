@@ -1,0 +1,12 @@
+<article class="detail" data-view="list"{% if include.inline %} id="game-{{ include.item.id | escape }}" tabindex="-1"{% endif %}>
+  <header class="entry">
+    {% include entry.html item=include.item %}
+  </header>
+  <div class="description">
+    {% if include.item.repository %}
+      {{ include.item.description | markdownify }}
+    {% else %}
+      {{ content }}
+    {% endif %}
+  </div>
+</article>
