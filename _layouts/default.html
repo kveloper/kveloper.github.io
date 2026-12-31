@@ -31,6 +31,7 @@
         <a href="{{ '/' | relative_url }}"{% if is_home %} aria-current="page"{% endif %}>홈</a>
         <a href="{{ '/tools/' | relative_url }}"{% if section == 'tools' %} aria-current="page"{% endif %}>도구</a>
         <a href="{{ '/games/' | relative_url }}"{% if section == 'games' %} aria-current="page"{% endif %}>게임</a>
+        <a href="{{ '/boardgames/' | relative_url }}"{% if section == 'boardgames' %} aria-current="page"{% endif %}>보드게임</a>
         <a href="{{ '/cv/' | relative_url }}"{% if page.url == '/cv/' %} aria-current="page"{% endif %}>CV</a>
       </nav>
       <nav class="social" aria-label="외부 링크">

@@ -133,6 +133,12 @@ main { padding-block: 52px 90px; }
   color: #c6e9ff;
 }
 .description pre { overflow: auto; }
+.game-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
 .detail .downloads { bottom: auto; top: calc(100% + 6px); }
 .detail[id]:not(:target), .detail:target ~ :is(.catalog-header, .catalog, .no-results) { display: none; }
 .detail[id] { scroll-margin-top: 140px; }
@@ -318,7 +324,7 @@ details { position: relative; }
   .cv dd { margin-bottom: 12px; }
   .catalog[data-view="grid"] { grid-template-columns: 1fr; }
   .header-content { height: auto; flex-wrap: wrap; padding-top: 12px; }
-  .tabs { order: 3; width: 100%; margin: 6px 0 0; gap: 30px; }
+  .tabs { order: 3; width: 100%; margin: 6px 0 0; gap: min(6vw, 30px); }
   .tabs a { padding: 10px 4px 13px; }
   .social img { width: 21px; height: 21px; }
   main { padding-top: 25px; }
